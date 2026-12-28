@@ -3,7 +3,7 @@ settings:
   kill-on-logout: true
   broadcast-logout: true
   bar-color: RED
-  bar-style: SOLID
+  bar-style: PROGRESS
   gradient-speed: 0.06
   colors:
     - '#FF0033'
