@@ -1,0 +1,19 @@
+settings:
+  combat-seconds: 30
+  kill-on-logout: true
+  broadcast-logout: true
+  bar-color: RED
+  bar-style: SOLID
+  gradient-speed: 0.06
+  colors:
+    - '#FF0033'
+    - '#FF6A00'
+    - '#FFCC00'
+    - '#FF1E56'
+  allowed-commands:
+    - msg
+    - tell
+    - w
+    - r
+    - reply
+    - helpop
