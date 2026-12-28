@@ -177,11 +177,14 @@ public class KvasSMPkdPlugin extends JavaPlugin implements Listener {
     }
 
     private BossBar.Overlay parseBarOverlay() {
-        String raw = getConfig().getString("settings.bar-style", "SOLID").toUpperCase(Locale.ROOT);
+        String raw = getConfig().getString("settings.bar-style", "PROGRESS").toUpperCase(Locale.ROOT);
+        if ("SOLID".equals(raw)) {
+            return BossBar.Overlay.PROGRESS;
+        }
         try {
             return BossBar.Overlay.valueOf(raw);
         } catch (IllegalArgumentException ignored) {
-            return BossBar.Overlay.SOLID;
+            return BossBar.Overlay.PROGRESS;
         }
     }
 
@@ -198,11 +201,4 @@ public class KvasSMPkdPlugin extends JavaPlugin implements Listener {
         if (sender instanceof Player p) {
             if (isInCombat(p.getUniqueId())) {
                 long left = Math.max(1L, (combatEndMillis.get(p.getUniqueId()) - System.currentTimeMillis() + 999L) / 1000L);
-                p.sendMessage(Component.text("Ты в PvP-режиме, осталось " + left + "с.", NamedTextColor.RED));
-            } else {
-                p.sendMessage(Component.text("Ты вне PvP-режима.", NamedTextColor.GREEN));
-            }
-        }
-        return true;
-    }
-}
+                p.sendMessage(Component.text("Ты в PvP-
